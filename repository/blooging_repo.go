@@ -100,22 +100,20 @@ func (r *PostRepo) Delete(c context.Context, id int) error {
 	return nil
 }
 
-func (r *PostRepo) UpdatePost(c context.Context, post *model.Post) error  {
+func (r *PostRepo) UpdatePost(c context.Context, post *model.Post) error {
 	query := `UPDATE posts SET title = $1, content = $2, category = $3, tags = $4, updated_at = now() 
                WHERE id = $5`
 
+	commandTag, err := r.DB.Exec(c, query, post.Title, post.Content, post.Category, post.Tags, post.ID)
 
-
-	commandTag,err := r.DB.Exec(c, query, post.Title,post.Content,post.Category,post.Tags,post.ID)
-	
 	if err != nil {
-		return  err
+		return err
 	}
 
 	if commandTag.RowsAffected() == 0 {
 		return fmt.Errorf("post with id %d not found")
 	}
 
-	return  nil
+	return nil
 
 }

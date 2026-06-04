@@ -35,9 +35,7 @@ func (h *PostHandler) CreatePost(c *gin.Context) {
 
 	}
 
-	c.JSON(http.StatusOK, gin.H{
-		"message": "Post Created",
-	})
+	c.JSON(http.StatusOK, newpost)
 }
 
 func (h *PostHandler) GetALL(c *gin.Context) {
@@ -77,8 +75,7 @@ func (h *PostHandler) GetById(c *gin.Context) {
 	c.JSON(http.StatusOK, post)
 }
 
-
-func (h *PostHandler) Delete(c *gin.Context)  {
+func (h *PostHandler) Delete(c *gin.Context) {
 	idStr := c.Param("id")
 	id, err := strconv.Atoi(idStr)
 
@@ -86,22 +83,22 @@ func (h *PostHandler) Delete(c *gin.Context)  {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid id"})
 		return
 	}
-	err = h.Repo.Delete(c,id)
+	err = h.Repo.Delete(c, id)
 
 	if err != nil {
 
-		if strings.Contains(err.Error(),"not found"){
+		if strings.Contains(err.Error(), "not found") {
 			c.JSON(http.StatusNotFound, gin.H{"error": "Post not found"})
-        return
+			return
 		}
-		c.JSON(http.StatusBadRequest,gin.H{"error":err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
-	c.JSON(http.StatusOK,gin.H{"message":"Post Deleted Sucessfully"})
+	c.JSON(http.StatusOK, gin.H{"message": "Post Deleted Sucessfully"})
 }
 
-func (h *PostHandler) UpdatePost(c *gin.Context)  {
+func (h *PostHandler) UpdatePost(c *gin.Context) {
 	idStr := c.Param("id")
 	id, err := strconv.Atoi(idStr)
 
@@ -119,15 +116,15 @@ func (h *PostHandler) UpdatePost(c *gin.Context)  {
 
 	updatepost.ID = id
 
-	err = h.Repo.UpdatePost(c,updatepost)
+	err = h.Repo.UpdatePost(c, updatepost)
 	if err != nil {
-		if strings.Contains(err.Error(),"not found"){
-				c.JSON(http.StatusNotFound, gin.H{"error": "Post not found"})
-        return
+		if strings.Contains(err.Error(), "not found") {
+			c.JSON(http.StatusNotFound, gin.H{"error": "Post not found"})
+			return
 		}
-		c.JSON(http.StatusBadRequest,gin.H{"error":err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	c.JSON(http.StatusOK,updatepost)
+	c.JSON(http.StatusOK, updatepost)
 
 }

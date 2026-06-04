@@ -1,0 +1,7 @@
+# Local environment variables (Contains sensitive credentials)
+.env
+
+# Go compiled binaries
+*.exe
+*.exe~
+blogging_api
